@@ -72,6 +72,8 @@ class AlienInvasion:
             
             self._create_fleet()
             self.ship.center_ship()
+            
+            pygame.mouse.set_visible(False)
     
             
     def _check_keydown_events(self, event):
@@ -205,6 +207,7 @@ class AlienInvasion:
         
         else:
             self.game_active = False
+            pygame.mouse.set_visible(True)
             
                           
                 
