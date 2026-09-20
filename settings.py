@@ -8,6 +8,7 @@ class Settings:
         
         
         self.ship_speed = 2
+        self.ship_limit = 3
         
         
         self.bullet_speed = 2.5

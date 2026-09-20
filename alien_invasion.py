@@ -1,11 +1,12 @@
 import sys
-
+from time import sleep
 import pygame
 
 from settings import Settings
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
+from game_stats import GameStats
 
 class AlienInvasion:
     
@@ -13,6 +14,7 @@ class AlienInvasion:
         pygame.init()
         self.clock = pygame.time.Clock()
         self.settings = Settings()
+        self.stats = GameStats(self)
         
         
         self.screen = pygame.display.set_mode((0,0),pygame.FULLSCREEN)
@@ -24,6 +26,7 @@ class AlienInvasion:
         
         self._create_fleet()
         
+        self.game_active = True
         
         pygame.display.set_caption("Alien Invasion")
         self.ship = Ship(self)
@@ -32,11 +35,12 @@ class AlienInvasion:
     def run_game(self):
         while True:
             self._check_events()
-            self.ship.update()
-            self._update_screen()        
+            if self.game_active:
+                self.ship.update()
+                self._update_aliens()
+                self._update_bullets()
+            self._update_screen()
             self.clock.tick(60)
-            self._update_aliens()
-            self._update_bullets()
 
 
     def _check_events(self):
@@ -140,6 +144,10 @@ class AlienInvasion:
         self._check_fleet_edges() 
         self.aliens.update()
         
+        if pygame.sprite.spritecollideany(self.ship, self.aliens):
+            self._ship_hit()
+            
+        self._check_aliens_bottom()    
         
         
         
@@ -154,7 +162,39 @@ class AlienInvasion:
     def _change_fleet_direction(self):
         for alien in self.aliens.sprites():
             alien.rect.y += self.settings.fleet_drop_speed
-        self.settings.fleet_direction *= -1                        
+        self.settings.fleet_direction *= -1      
+        
+        
+        
+    def _ship_hit(self):
+        
+        if self.stats.ships_left > 0:
+            self.stats.ships_left -= 1
+            
+        
+            self.bullets.empty()
+            self.aliens.empty()
+            self._create_fleet()
+            self.ship.center_ship()        
+            
+            sleep(0.5)
+        
+        else:
+            self.game_active = False
+            
+                          
+                
+
+    def _check_aliens_bottom(self):
+        for alien in self.aliens.sprites():
+            if alien.rect.bottom >= self.settings.screen_height:
+                self._ship_hit()
+                break
+            
+            
+                        
+                
+                
                 
 if __name__ == '__main__':
     ai = AlienInvasion()
