@@ -68,6 +68,7 @@ class AlienInvasion:
         if button_clicked and not self.game_active:
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats() 
+            self.sb.prep_score()
             self.game_active = True 
             
             self.aliens.empty()
@@ -127,8 +128,6 @@ class AlienInvasion:
     def _update_bullets(self):
         self.bullets.update()
         
-        collision = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
-        
         for bullet in self.bullets.copy():
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
@@ -144,6 +143,11 @@ class AlienInvasion:
     
     def _check_bullet_alien_collisions(self):
         collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
+        
+        if collisions:
+            self.stats.score += self.settings.alien_points
+            self.sb.prep_score()
+        
         if not self.aliens:
             self.bullets.empty()
             self._create_fleet()        
