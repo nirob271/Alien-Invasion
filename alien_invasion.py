@@ -7,11 +7,12 @@ from ship import Ship
 from bullet import Bullet
 from alien import Alien
 from game_stats import GameStats
+from scoreboard import Scoreboard
 from button import Button
 
 
 class AlienInvasion:
-    
+     
     def __init__(self):
         pygame.init()
         self.clock = pygame.time.Clock()
@@ -34,6 +35,7 @@ class AlienInvasion:
         self.ship = Ship(self)
         
         self.play_button = Button(self, "Play")
+        self.sb = Scoreboard(self)
         
         
     def run_game(self):
@@ -101,6 +103,8 @@ class AlienInvasion:
             bullet.draw_bullet()
         self.ship.blitme()
         self.aliens.draw(self.screen)
+        
+        self.sb.show_score()
         
         if not self.game_active:
             self.play_button.draw_button()
