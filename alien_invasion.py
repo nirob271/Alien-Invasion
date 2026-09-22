@@ -69,6 +69,7 @@ class AlienInvasion:
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats() 
             self.sb.prep_score()
+            self.sb.prep_level()
             self.game_active = True 
             
             self.aliens.empty()
@@ -155,6 +156,9 @@ class AlienInvasion:
             self._create_fleet()        
             self.settings.increase_speed()
             
+            self.stats.level += 1
+            self.sb.prep_level()
+    
     
     def _create_alien(self, x_position, y_position):
         new_alien = Alien(self)
